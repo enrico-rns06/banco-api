@@ -13,10 +13,11 @@ O projeto foi criado para aplicar na prática os conceitos de API REST, arquitet
 - Validação de entrada (campos obrigatórios, saldo não negativo, e-mail e CPF válidos)
 - Respostas de erro padronizadas: `404` para recurso inexistente e `400` com a mensagem do campo inválido
 - O CPF é armazenado, mas **nunca retornado** pela API
+- Documentação interativa com Swagger UI em `/swagger-ui.html`
 
 ## Tecnologias
 
-Java 25 · Spring Boot 4.1 · Spring Web · Spring Data JPA · Hibernate · Flyway · H2 (em memória) · Bean Validation · Maven
+Java 25 · Spring Boot 4.1 · Spring Web · Spring Data JPA · Hibernate · Flyway · H2 (em memória) · Bean Validation · springdoc-openapi (Swagger UI) · Maven
 
 ## Arquitetura
 
@@ -34,6 +35,7 @@ src/main/java/br/edu/escola/
 ├── modelo/       entidades JPA
 ├── dto/          contratos de entrada e saída da API
 ├── mapper/       conversão Entity <-> DTO
+├── config/       configuração da documentação OpenAPI (Swagger)
 └── exception/    exceções de domínio e tratador global de erros
 ```
 
@@ -47,7 +49,9 @@ cd banco-api
 ./mvnw spring-boot:run
 ```
 
-A API sobe em `http://localhost:8080`. O console do H2 fica em `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:mem:testdb`, usuário `sa`, senha vazia).
+A API sobe em `http://localhost:8080`.
+A documentação interativa (Swagger UI) fica em `http://localhost:8080/swagger-ui.html`.
+O console do H2 fica em `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:mem:testdb`, usuário `sa`, senha vazia).
 
 ## Endpoints
 
@@ -120,7 +124,6 @@ Content-Type: application/json
 
 - Dados em memória (H2): somem ao reiniciar a aplicação
 - Sem autenticação, vínculo entre cliente e conta, depósito ou transferência
-- Documentação interativa com Swagger (em breve)
 - Interface web (planejada)
 
 ## Autor
