@@ -53,6 +53,20 @@ A API sobe em `http://localhost:8080`.
 A documentação interativa (Swagger UI) fica em `http://localhost:8080/swagger-ui.html`.
 O console do H2 fica em `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:mem:testdb`, usuário `sa`, senha vazia).
 
+## Demonstração
+
+**Documentação interativa (Swagger UI)**
+
+![Swagger UI](docs/swagger.png)
+
+**Criação de uma conta (201 Created)**
+
+![POST /contas](docs/post-conta.png)
+
+**Erro de validação (400 Bad Request)**
+
+![Erro de validação](docs/erro-validacao.png)
+
 ## Endpoints
 
 ### Contas
@@ -83,11 +97,11 @@ O console do H2 fica em `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:m
 POST /contas
 Content-Type: application/json
 
-{ "titular": "Carla Dias", "saldo": 500.00 }
+{ "titular": "Enrico Reno", "saldo": 500.00 }
 ```
 
 ```json
-{ "id": 3, "titular": "Carla Dias", "saldo": 500.00 }
+{ "id": 3, "titular": "Enrico Reno", "saldo": 500.00 }
 ```
 
 **Erro de validação**
